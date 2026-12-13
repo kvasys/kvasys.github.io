@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Выдающийся житель Кузбасса</title>
+  <style>
+    :root {
+      --bg: #f6f8f7;
+      --surface: #ffffff;
+      --ink: #182625;
+      --muted: #4b5d5a;
+      --accent: #1f4e46;
+      --warm: #c96f28;
+      --border: #d8e2de;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+    .topbar {
+      margin-bottom: 18px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .btn:hover {
+      border-color: var(--warm);
+      background: #fffaf3;
+    }
+    article, section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e6f1ec;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+      line-height: 1.25;
+      color: var(--accent);
+    }
+    .subtitle {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 19px;
+      color: var(--accent);
+    }
+    .person-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 0 0 18px;
+    }
+    .person-gallery.is-single {
+      grid-template-columns: minmax(0, 415px);
+    }
+    .person-figure {
+      margin: 0;
+    }
+    .person-figure img {
+      width: 100%;
+      height: auto;
+      max-height: 460px;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 12px;
+      display: block;
+      cursor: zoom-in;
+    }
+    .person-figure figcaption {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(16, 26, 25, 0.9);
+      cursor: zoom-out;
+    }
+    .lightbox.is-open {
+      display: flex;
+    }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 92vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      cursor: default;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-size: 26px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+    .people-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .people-links .is-current {
+      border-color: var(--warm);
+      background: #fffaf3;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="btn" href="index.html">← На главную путеводителя</a>
+    </div>
+
+    <article id="person-content"></article>
+
+    <section>
+      <h2>Другие выдающиеся жители Кузбасса</h2>
+      <div class="people-links" id="people-links"></div>
+    </section>
+  </div>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Закрыть">&times;</button>
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+  <script src="people.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const requestedId = params.get("id");
+    const personIndex = Math.max(0, PEOPLE.findIndex((p) => p.id === requestedId));
+    const current = PEOPLE[personIndex];
+    const prev = personIndex > 0 ? PEOPLE[personIndex - 1] : null;
+    const next = personIndex < PEOPLE.length - 1 ? PEOPLE[personIndex + 1] : null;
+
+    document.title = `${current.name} — Путеводитель по Кузбассу`;
+
+    const singleClass = current.images?.length === 1 ? " is-single" : "";
+    const galleryMarkup = current.images?.length
+      ? `<div class="person-gallery${singleClass}">${current.images.map((item) => `
+          <figure class="person-figure">
+            <img src="${item.src}" alt="${item.caption}">
+            <figcaption>${item.caption}</figcaption>
+          </figure>
+        `).join("")}</div>`
+      : "";
+
+    const content = document.getElementById("person-content");
+    content.innerHTML = `
+      <span class="badge">${current.years}</span>
+      <h1>${current.name}</h1>
+      <p class="subtitle">${current.role}</p>
+      ${galleryMarkup}
+      ${current.paragraphs.map((text) => `<p>${text}</p>`).join("")}
+      <div class="nav-row">
+        ${prev ? `<a class="btn" href="person.html?id=${prev.id}">← ${prev.name}</a>` : `<span></span>`}
+        ${next ? `<a class="btn" href="person.html?id=${next.id}">${next.name} →</a>` : `<a class="btn" href="index.html">На главную →</a>`}
+      </div>
+    `;
+
+    document.getElementById("people-links").innerHTML = PEOPLE.map((p) =>
+      `<a class="btn${p.id === current.id ? " is-current" : ""}" href="person.html?id=${p.id}">${p.name}</a>`
+    ).join("");
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxClose = document.getElementById("lightbox-close");
+
+    function closeLightbox() {
+      lightbox.classList.remove("is-open");
+      lightbox.setAttribute("aria-hidden", "true");
+      lightboxImg.src = "";
+    }
+
+    content.querySelectorAll(".person-figure img").forEach((img) => {
+      img.addEventListener("click", () => {
+        lightboxImg.src = img.currentSrc || img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add("is-open");
+        lightbox.setAttribute("aria-hidden", "false");
+      });
+    });
+
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    lightboxClose.addEventListener("click", closeLightbox);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && lightbox.classList.contains("is-open")) {
+        closeLightbox();
+      }
+    });
+  </script>
+</body>
+</html>

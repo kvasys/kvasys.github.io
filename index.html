@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кузбасс: от древних скал до золотых вершин</title>
+  <style>
+    :root {
+      --bg: #f6f8f7;
+      --surface: #ffffff;
+      --ink: #182625;
+      --muted: #4b5d5a;
+      --accent: #1f4e46;
+      --warm: #c96f28;
+      --border: #d8e2de;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 28px 20px 48px;
+    }
+    header {
+      background: var(--accent);
+      color: #ffffff;
+      padding: 36px 28px;
+      border-radius: 20px;
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      margin: 0 0 8px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      line-height: 1.2;
+    }
+    header p {
+      margin: 0;
+      max-width: 720px;
+      opacity: 0.92;
+    }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 22px;
+      color: var(--accent);
+    }
+    h3 {
+      margin: 16px 0 6px;
+      font-size: 16px;
+    }
+    p { margin: 0 0 10px; }
+    .map-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(240px, 0.75fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .route-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .map-stop { cursor: pointer; }
+    .map-stop:hover circle {
+      fill: #d97706;
+      transition: fill 0.15s ease;
+    }
+    .map-label {
+      paint-order: stroke;
+      stroke: #eef5f0;
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }
+    .stop-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+    .stop-list a {
+      display: block;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .stop-list a:hover {
+      border-color: var(--warm);
+      background: #fffaf3;
+    }
+    .people {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      background: #fbfdfc;
+    }
+    .person-link {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(31, 78, 70, 0.45);
+    }
+    .person-link:hover {
+      color: var(--warm);
+      border-bottom-color: var(--warm);
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    @media (max-width: 780px) {
+      .map-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">НИУ ВШЭ · Группа СКБ261 · Москва 2026</p>
+      <h1>Кузбасс: от древних скал до золотых вершин</h1>
+      <p>Интерактивный путеводитель и культурно-туристический маршрут с севера на юг Кемеровской области на начало августа. Нажмите на любую точку карты, чтобы открыть описание остановки.</p>
+    </header>
+
+    <section>
+      <h2>Интерактивная карта маршрута</h2>
+      <div class="map-grid">
+        <div id="route-map"></div>
+        <ul class="stop-list" id="stop-links"></ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>1. Интерактивный путеводитель по Кузбассу</h2>
+      <h3>1.1 География и климат</h3>
+      <p>Кемеровская область — Кузбасс расположена на юго-востоке Западной Сибири, на равном удалении от Тихого и Атлантического океанов. Площадь области составляет около 96 тыс. кв. км. Основа рельефа — Кузнецкая котловина, окруженная Кузнецким Алатау (высшая точка — гора Верхний Зуб, 2178 м), Салаирским кряжем и хребтами Горной Шории. Главная река — Томь.</p>
+      <p>Климат резко континентальный. В начале августа дневная температура держится в пределах +20–25 °C, вода в водохранилищах прогревается до +22–24 °C.</p>
+
+      <h3>1.2 Природные ресурсы и экономика</h3>
+      <p>Кузнецкий угольный бассейн (Кузбасс) — одно из самых крупных угольных месторождений мира. Слово «Кузбасс» ввел в оборот геолог Петр Чихачёв в 1842 году. В недрах региона также добывают железные и полиметаллические руды, марганец, нефелины, мрамор, известняк и золото (в 1828 году на реке Берикуль началась первая в Сибири золотая лихорадка). На юге (Новокузнецк) сосредоточена черная металлургия, на севере (Кемерово) — химическая промышленность и машиностроение. В пищевой отрасли выделяется холдинг «КДВ Яшкино».</p>
+
+      <h3>1.3 Население, культура и религия</h3>
+      <p>В области проживает около 2,53 млн человек, более 86% — в городах. Основную часть населения составляют русские (около 90%), проживают также татары, немцы, украинцы, чуваши, армяне и коренные малочисленные народы Сибири — шорцы и телеуты. Культура объединяет эпос коренных народов (горловое пение кай, комус), купеческое и казачье наследие (в том числе Мариинск) и шахтерскую культуру. Ведущей конфессией является православие (Кузбасская митрополия РПЦ), представлены ислам, протестантизм, католицизм и традиционные верования шорцев и телеутов.</p>
+
+      <h3>1.4 Выдающиеся жители и исторические личности</h3>
+      <div class="people">
+        <div class="card">
+          <strong><a class="person-link" href="person.html?id=leonov">Алексей Архипович Леонов</a> (1934–2019)</strong>
+          <p class="meta">Дважды Герой Советского Союза, первый человек в открытом космосе (18 марта 1965 года). Родился в селе Листвянка Тисульского района.</p>
+        </div>
+        <div class="card">
+          <strong><a class="person-link" href="person.html?id=mashkov">Владимир Львович Машков</a> (род. 1963)</strong>
+          <p class="meta">Народный артист РФ, худрук Театра Олега Табакова (с 2018 года) и театра «Современник» (с 2024 года). Окончил школу № 26 в Новокузнецке.</p>
+        </div>
+        <div class="card">
+          <strong><a class="person-link" href="person.html?id=grishkovets">Евгений Валерьевич Гришковец</a> (род. 1967)</strong>
+          <p class="meta">Драматург, писатель, актёр и режиссёр. Родился и вырос в Кемерово, основал театр «Ложа».</p>
+        </div>
+        <div class="card">
+          <strong><a class="person-link" href="person.html?id=volkov">Михаил Михайлович Волков</a> (1675–1743)</strong>
+          <p class="meta">Русский рудознатец, открывший в 1721 году в районе современного Кемерово «горелую гору» — первое месторождение каменного угля в Кузбассе.</p>
+        </div>
+        <div class="card">
+          <strong><a class="person-link" href="person.html?id=volynov">Борис Валентинович Волынов</a> (род. 1934)</strong>
+          <p class="meta">Дважды Герой Советского Союза, участник стыковки «Союз-4» и «Союз-5». Детство и юность провел в Прокопьевске.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    renderRouteMap("route-map");
+    const list = document.getElementById("stop-links");
+    list.innerHTML = STOPS.map((s) => `<li><a href="stop.html?id=${s.id}">${s.id}. ${s.short}</a></li>`).join("");
+  </script>
+</body>
+</html>
